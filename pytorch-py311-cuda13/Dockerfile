@@ -9,7 +9,7 @@
 # the check at container start.
 
 # Stage 1: a ready-made /opt/conda, copied into the runtime stage.
-FROM quay.io/condaforge/miniforge3:26.7.2-0@sha256:16eff7459a31bed2d395b1df0dca220c067a3a9527981ec87dbbde2eafe474e5 AS miniforge
+FROM quay.io/condaforge/miniforge3:24.11.3-2@sha256:23b2cefbc9f4e1cc955d5e45c0e6dee8bfdb5dd001047e56e33b14badb192dab AS miniforge
 
 # Stage 2: runtime
 FROM nvcr.io/nvidia/cuda:13.4.2-base-ubuntu26.04@sha256:ac2289b83fba0b38cddf6513f3703d132135ae070cc1b7c63234b90dca4c60f2

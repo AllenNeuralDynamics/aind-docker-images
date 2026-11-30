@@ -40,6 +40,8 @@ updates:
       # New Python minors lag in wheels; move python-slim-uv by hand.
       - dependency-name: "docker/library/python"
         update-types: ["version-update:semver-minor"]
+      # temporary hold for CO mamba incompatibility
+      - dependency-name: "condaforge/miniforge3"
 
   - package-ecosystem: "docker"
     directories:
@@ -60,6 +62,8 @@ updates:
       # Image names encode the CUDA major, so a new major is a new image.
       - dependency-name: "nvidia/cuda"
         update-types: ["version-update:semver-major"]
+      # temporary hold for CO mamba incompatibility
+      - dependency-name: "condaforge/miniforge3"
 
   - package-ecosystem: "uv"
     directories:
@@ -100,6 +104,8 @@ updates:
       # A new CUDA major raises the host driver floor; move it by hand.
       - dependency-name: "nvidia/cuda"
         update-types: ["version-update:semver-major"]
+      # temporary hold for CO mamba incompatibility
+      - dependency-name: "condaforge/miniforge3"
 
   - package-ecosystem: "pip"
     directory: "/pytorch-py311-cuda13"
@@ -125,7 +131,7 @@ updates:
         patterns:
           - "*"
     ignore:
-      # Held at 26.5.3 for now; move by hand.
+      # temporary hold for CO mamba incompatibility
       - dependency-name: "condaforge/miniforge3"
 
   - package-ecosystem: "uv"

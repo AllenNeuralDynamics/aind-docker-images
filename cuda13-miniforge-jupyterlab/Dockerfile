@@ -15,7 +15,7 @@
 FROM ghcr.io/astral-sh/uv:0.13.4@sha256:9f130421e930bfbdc563c00740466603f8723158e90297d07957c2294640262b AS uv
 
 # Stage 2: a ready-made /opt/conda, copied into the runtime stage.
-FROM quay.io/condaforge/miniforge3:26.7.2-0@sha256:16eff7459a31bed2d395b1df0dca220c067a3a9527981ec87dbbde2eafe474e5 AS miniforge
+FROM quay.io/condaforge/miniforge3:24.11.3-2@sha256:23b2cefbc9f4e1cc955d5e45c0e6dee8bfdb5dd001047e56e33b14badb192dab AS miniforge
 
 # Stage 3: runtime
 FROM nvcr.io/nvidia/cuda:13.4.3-base-ubuntu26.04@sha256:e2eb43e25d404e2c48716f80afdb8989a84c4da588f5509330322842084d97b0
