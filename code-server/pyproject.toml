@@ -6,7 +6,7 @@ name = "code-server"
 version = "0"
 requires-python = "==3.13.*"
 dependencies = [
-    "codeocean-mcp-server>=0.13.1",
+    "codeocean-mcp-server>=0.15.1",
     "ipykernel>=7.4.0",
 ]
 
