@@ -4,10 +4,14 @@ name: Merge Dependabot updates
 # minor or patch version, then publishes the images it changed. A merge made
 # with GITHUB_TOKEN starts no push workflows, so this dispatches
 # publish_images.yml itself.
+run-name: >-
+  Merge check: ${{ github.event.workflow_run.display_title }}
+  (tests ${{ github.event.workflow_run.conclusion }})
 on:
   workflow_run:
     workflows: [Test Docker images]
     types: [completed]
+    branches: ["dependabot/**"]
 
 permissions:
   actions: write

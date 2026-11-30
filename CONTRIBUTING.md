@@ -25,6 +25,17 @@ on a patch only, since the tests run without a GPU and a minor release can drop
 a GPU architecture or need a newer driver. Majors, PRs with commits by anyone
 else, and updates to `aind-airflow` wait for review.
 
+That workflow runs once for each completed test run on a Dependabot branch, so
+a batch of Dependabot PRs gives a batch of runs. Each run is named after its PR
+and test result. When the tests did not pass, its job is skipped; otherwise its
+log says whether the PR merged or why it was left for review. Code owners are
+still requested for review as soon as Dependabot opens a PR, before the
+workflow decides.
+
+Any change to `.github/dependabot.yml` on `main` makes Dependabot run every
+entry at once, which refreshes every open Dependabot PR and reruns its tests,
+even for entries the change didn't touch. Batch edits to that file.
+
 ## Code Ocean registration
 
 An image offered as a Code Ocean starter environment has an `image.yml` that
