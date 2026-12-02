@@ -16,6 +16,10 @@
 				"CODEOCEAN_TOKEN": "${input:codeocean-token}",
 				"AGENT_ID": "VS Code"
 			}
-		}
+		},
+        "aind-data-mcp": {
+            "url": "https://metadata-portal.allenneuraldynamics.org/mcp/",
+            "type": "http"
+        }
 	}
 }
