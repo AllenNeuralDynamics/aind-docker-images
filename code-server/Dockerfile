@@ -1,6 +1,6 @@
 # code-server (VS Code in the browser) for Code Ocean's VS Code environment.
 #
-# Ubuntu + Miniforge (conda-forge) with Python 3.13 at /opt/conda, the same
+# Ubuntu + Miniforge (conda-forge) with Python 3.12 at /opt/conda, the same
 # recipe as ubuntu-ffmpeg. No CUDA: code-server and its extensions need no GPU.
 #
 # code-server is installed at /usr/lib/code-server and its Jupyter, Python,
@@ -14,7 +14,7 @@
 FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
 
 # Stage 2: a ready-made /opt/conda, copied into the runtime stage.
-FROM quay.io/condaforge/miniforge3:26.5.3-0@sha256:30e1e9c1d0f95d4af9d75e57646153d14542d3057b06aff6bb1f49ca96964cb7 AS miniforge
+FROM quay.io/condaforge/miniforge3:24.11.3-2@sha256:23b2cefbc9f4e1cc955d5e45c0e6dee8bfdb5dd001047e56e33b14badb192dab AS miniforge
 
 # Stage 3: code-server's release image, which holds its bundled Node.
 FROM ghcr.io/coder/code-server:4.146.0@sha256:fc708b18f6c613b5a9d00f1d1801e58376d3df9c5b5de77f5c02d67b711f99c9 AS code-server
@@ -43,8 +43,6 @@ COPY --from=uv /uv /uvx /usr/local/bin/
 COPY --from=miniforge ${CONDA_DIR} ${CONDA_DIR}
 # Pin conda to the Miniforge release so that swapping Python does not upgrade it.
 RUN echo "conda ==$(conda --version | cut -d' ' -f2)" >> ${CONDA_DIR}/conda-meta/pinned \
- && conda install -y python=3.13 \
- && conda clean -afy \
  && echo ". ${CONDA_DIR}/etc/profile.d/conda.sh && conda activate base" >> /etc/skel/.bashrc \
  && echo ". ${CONDA_DIR}/etc/profile.d/conda.sh && conda activate base" >> ~/.bashrc
 
