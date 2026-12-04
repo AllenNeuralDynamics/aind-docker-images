@@ -67,9 +67,12 @@ pass `--release <name>` to end the version with that name.
 
 ## Recipes
 
-Default to conda, since uv is not yet well integrated with Code Ocean: copy
-Miniforge to `/opt/conda` and activate `base` in `.bashrc`, as `ubuntu-ffmpeg`
-does. Use uv only for images whose users manage packages with uv themselves:
+Default to conda/mamba and pip as the primary package managers, 
+since uv is not yet well integrated with Code Ocean: 
+copy Miniforge to `/opt/conda` and activate `base` in `.bashrc`, as `ubuntu-ffmpeg` does
+(these images may use uv to set up `base`during build).
+
+For images whose users manage packages with uv themselves:
 create a venv at `/opt/venv` and point `python`, `python3`, `pip` and `pip3` in
 `/usr/local/bin` into it, as `python-slim-uv` does.
 
@@ -93,9 +96,11 @@ In every image:
 - If the image installs Python packages, prefer locking the whole tree with a
   `pyproject.toml` and `uv.lock`, installed with hashes into the conda
   environment as `jax-jupyterlab` does: a lock makes a commit-tagged image
-  rebuildable, and transitive updates arrive in their own PRs. At minimum, pin
-  direct dependencies exactly in a `requirements.txt` (`torch==2.14.1`).
-  Dependabot bumps either. Leave apt packages unpinned: Ubuntu drops
+  rebuildable, and transitive updates arrive in their own PRs. 
+  Manual updates should be done by updating the `pyproject.toml` and calling `uv lock --refresh`.
+- Alternatively, pin direct dependencies exactly in a `requirements.txt` (eg `torch==2.14.1`).
+  Dependabot bumps either. 
+- Leave apt packages unpinned: Ubuntu drops
   superseded versions, so pins break the build.
 - For developer tools that won't directly touch data, strict build reproducibility 
   is less critical. Prefer pinned versions and hash-verified installations, but 
