@@ -51,30 +51,23 @@ RUN echo "conda ==$(conda --version | cut -d' ' -f2)" >> ${CONDA_DIR}/conda-meta
 COPY pyproject.toml uv.lock /tmp/env/
 RUN --mount=from=uv,source=/uv,target=/bin/uv \
     uv export --frozen --no-cache --project /tmp/env -o /tmp/env/requirements.txt \
- && uv pip install --no-cache --python ${CONDA_DIR}/bin/python --require-hashes -r /tmp/env/requirements.txt \
+ && uv pip install --no-cache --no-build --python ${CONDA_DIR}/bin/python --require-hashes -r /tmp/env/requirements.txt \
  && rm -rf /tmp/env /tmp/uv-*.lock
 
 COPY --from=code-server /usr/lib/code-server /usr/lib/code-server
 COPY --from=code-server /usr/bin/code-server /usr/bin/code-server
 
-# Install the latest native CLI at build time (unpinned, so Dependabot cannot
-# track it), verified against the checksum in the release manifest. CI builds
-# linux/amd64 only; build locally with --platform linux/amd64.
-RUN platform=linux-x64 \
- && base=https://downloads.claude.ai/claude-code-releases \
- && version="$(curl -fsSL ${base}/latest)" \
- && checksum="$(curl -fsSL ${base}/${version}/manifest.json \
-      | python -c "import json,sys; print(json.load(sys.stdin)['platforms']['${platform}']['checksum'])")" \
- && curl -fsSL "${base}/${version}/${platform}/claude" -o /usr/local/bin/claude \
- && echo "${checksum}  /usr/local/bin/claude" | sha256sum -c - \
- && chmod 755 /usr/local/bin/claude
 
 RUN mkdir -p /.vscode/extensions \
  && code-server --extensions-dir=/.vscode/extensions \
       --install-extension ms-toolsai.jupyter \
       --install-extension ms-python.python \
       --install-extension meta.pyrefly \
-      --install-extension anthropic.claude-code
+      --install-extension anthropic.claude-code \
+ && rm -rf /root/.local/share/code-server/CachedExtensionVSIXs
 
 COPY files /.files
+
+# link Claude binary from the VS Code extension to /usr/local/bin/claude
+RUN ln -s /.files/find_claude.sh /usr/local/bin/claude
 RUN echo "bash /.files/setup.sh" >> /root/.profile
