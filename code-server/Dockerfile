@@ -11,13 +11,13 @@
 # dotfiles if $DOTFILES_REPO is set.
 
 # Stage 1: uv, kept in the image for capsules that manage packages with it.
-FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # Stage 2: a ready-made /opt/conda, copied into the runtime stage.
 FROM quay.io/condaforge/miniforge3:24.11.3-2@sha256:23b2cefbc9f4e1cc955d5e45c0e6dee8bfdb5dd001047e56e33b14badb192dab AS miniforge
 
 # Stage 3: code-server's release image, which holds its bundled Node.
-FROM ghcr.io/coder/code-server:4.146.0@sha256:fc708b18f6c613b5a9d00f1d1801e58376d3df9c5b5de77f5c02d67b711f99c9 AS code-server
+FROM ghcr.io/coder/code-server:4.151.0@sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea AS code-server
 
 # Stage 4: runtime
 FROM public.ecr.aws/docker/library/ubuntu:26.04@sha256:c098726dd9b9733f3e885f8de0ef375206a311b0a317eadc40d347b1115fb944
