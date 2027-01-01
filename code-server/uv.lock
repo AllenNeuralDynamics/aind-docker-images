@@ -103,36 +103,36 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "codeocean-mcp-server", specifier = ">=0.15.1" },
+    { name = "codeocean-mcp-server", specifier = ">=0.16.0" },
     { name = "ipykernel", specifier = ">=7.4.0" },
 ]
 
 [[package]]
 name = "codeocean"
-version = "0.18.0"
+version = "0.19.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dataclasses-json" },
     { name = "requests" },
     { name = "requests-toolbelt" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/81/52/03273d3fe95810cf05256fbf8456dcaca52126528c38f40f8b5c1bc90d63/codeocean-0.18.0.tar.gz", hash = "sha256:802b203a02d8f2705dc160da3d0bcb2a68bd3f2d9e83221045776d38d42a8ae3", size = 25788, upload-time = "2026-11-23T12:52:23.349Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/65/07/ffb4d4aba3b25dc44b51d7fb2d3d8487eef96205f88f509908af434ab80d/codeocean-0.19.0.tar.gz", hash = "sha256:b3246ccb47b3a28aff76edf9a947f28ccda0eaeafaa37072db6ace7311072d5c", size = 25596, upload-time = "2026-12-16T16:52:00.841Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/80/80/81a4c84de159e255d0e9f392e2dd8d508c1782d255e8c8684b8714c31376/codeocean-0.18.0-py3-none-any.whl", hash = "sha256:4cff77725e1339bbe2e334f3e288f063f002a196ca6ce9ffbe554ed8b4a6d18a", size = 28017, upload-time = "2026-11-23T12:52:24.218Z" },
+    { url = "https://files.pythonhosted.org/packages/13/66/a5552f147008a2a265e8fefb8076d36284b99bc83d4dc9826a6efa738f53/codeocean-0.19.0-py3-none-any.whl", hash = "sha256:b0f4a437fc2b97f60b34db94e79bccc92748d46bedb15a49ed83130b4440400f", size = 27306, upload-time = "2026-12-16T16:52:01.463Z" },
 ]
 
 [[package]]
 name = "codeocean-mcp-server"
-version = "0.15.1"
+version = "0.16.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
     { name = "codeocean" },
     { name = "mcp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b0/d5/add35246ee875ba1efd8f5e162996e1dd376d0ad803636d4841a6701e62c/codeocean_mcp_server-0.15.1.tar.gz", hash = "sha256:ec5d7ef0f70cb47a2c8d36ffcbb52bf0e25ca403b074ce99076581e0478665ae", size = 290759, upload-time = "2026-11-23T14:13:24.928Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/23/3e/9f11872b2300f6d49f3c8b9be59d7bc182cb72c2da483dc36c2a235bec69/codeocean_mcp_server-0.16.0.tar.gz", hash = "sha256:804dddd891e8a4a6d1d5ee29e0de79c45ff838d4684830590f62ee3a9f1f86b2", size = 291553, upload-time = "2026-12-16T16:59:22.584Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c6/65/0575d3c42179d15a5479a3744123400f3e87b97d2d545cb6c60cbfc1a2f1/codeocean_mcp_server-0.15.1-py3-none-any.whl", hash = "sha256:05ba1f2301a50148d02ba08537d35c75880c9c8cfc5d8b38d15270894f19294d", size = 19931, upload-time = "2026-11-23T14:13:25.733Z" },
+    { url = "https://files.pythonhosted.org/packages/7d/87/fc9cc5c0db5341a7d2da2beb725c43f8f62d95134679a93dfdfc0a4e3416/codeocean_mcp_server-0.16.0-py3-none-any.whl", hash = "sha256:6e8fc0f328e93a50a62b466568274bdabd89afdc163223978158fa5300b9d762", size = 20069, upload-time = "2026-12-16T16:59:23.542Z" },
 ]
 
 [[package]]
